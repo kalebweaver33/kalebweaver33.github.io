@@ -1,1 +1,206 @@
+<!DOCTYPE html>
 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaleb J. Weaver's Krafty Weasel ✦ WEB115 ✦ Introduction Form</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="styles/default.css">
+
+
+<!-- Validation -->
+<script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+
+
+</head>
+
+<body>
+
+
+<div data-include="components/header.html"></div>
+
+<main>
+    <h2>Introduction Form</h2>
+
+    <form id="introForm">
+
+        <fieldset>
+            <legend>About Me</legend>
+
+            <p>
+                <label>First name
+                    <input type="text" name="firstName" id="firstName" value="Kaleb" autocomplete="given-name" required>
+                </label>
+            </p>
+            <p>
+                <label>Last name
+                    <input type="text" name="lastName" id="lastName" value="Weaver" autocomplete="family-name" required>
+                </label>
+            </p>
+            <p>
+                <label>Brand name
+                    <input type="text" name="brand" id="brand" value="Krafty Weasel" required>
+                </label>
+            </p>
+            <p>
+                <label>Image file path
+                    <input type="text" name="imagePath" id="imagePath" value="images/kaleb-in-house.jpg" required>
+                </label>
+            </p>
+            <p>
+                <label>Image alt text
+                    <input type="text" name="imageAlt" id="imageAlt" value="Kaleb wearing a black cap and dark green T-shirt in front of a light purple wall" size="70" required>
+                </label>
+            </p>
+            <p>
+                <label>Image caption
+                    <input type="text" name="imageCaption" id="imageCaption" value="Wassup" required>
+                </label>
+            </p>
+            <p>
+                <label>Introduction paragraph<br>
+                    <textarea name="introText" id="introText" rows="5" cols="70" required>Hello, my name is Kaleb. I am currently dreading the summer heat right now, but I really just stay on the game with friends or go out and watch movies with my friends. Right now I'm big into COD Zombies easter eggs.</textarea>
+                </label>
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Background and Setup</legend>
+
+            <p>
+                <label>Personal Background
+                    <input type="text" name="personal" id="personal" value="I've lived in Charlotte all my life." size="60" required>
+                </label>
+            </p>
+            <p>
+                <label>Professional Background
+                    <input type="text" name="professional" id="professional" value="I currently work at Walmart part-time." size="60" required>
+                </label>
+            </p>
+            <p>
+                <label>Academic Background
+                    <input type="text" name="academic" id="academic" value="I decided on pursuing Web Development & data analytics." size="60" required>
+                </label>
+            </p>
+            <p>
+                <label>Primary Work Computer
+                    <input type="text" name="primaryComputer" id="primaryComputer" value="I use Asus Laptop with Windows 11." size="60" required>
+                </label>
+            </p>
+            <p>
+                <label>Primary Work Location
+                    <input type="text" name="primaryLocation" id="primaryLocation" value="My desk in my house." size="60" required>
+                </label>
+            </p>
+            <p>
+                <label>Alternate Computer &amp; Location
+                    <input type="text" name="alternate" id="alternate" value="I have plenty of computers in my home, and can visit the CPCC library." size="70" required>
+                </label>
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Courses I'm Taking, &amp; Why</legend>
+
+            <div id="courseList">
+                <fieldset class="course">
+                    <legend>Course 1</legend>
+                    <p>
+                        <label>Course code and name
+                            <input type="text" name="course1Name" id="course1Name" class="course-name" value="WEB115 - Web Markup and Scripting" size="45" required>
+                        </label>
+                    </p>
+                    <p>
+                        <label>Course link (optional)
+                            <input type="url" name="course1Link" id="course1Link" class="course-link" value="https://kalebweaver33.github.io/web115/contract.html" size="55">
+                        </label>
+                    </p>
+                    <p>
+                        <label>Why I'm taking it
+                            <input type="text" name="course1Reason" id="course1Reason" class="course-reason" value="Needed for program" required>
+                        </label>
+                    </p>
+                    <button type="button" class="remove-course">Remove Course 1</button>
+                </fieldset>
+
+                <fieldset class="course">
+                    <legend>Course 2</legend>
+                    <p>
+                        <label>Course code and name
+                            <input type="text" name="course2Name" id="course2Name" class="course-name" value="CSC124 - Intro to Data Science Prog" size="45" required>
+                        </label>
+                    </p>
+                    <p>
+                        <label>Course link (optional)
+                            <input type="url" name="course2Link" id="course2Link" class="course-link" size="55">
+                        </label>
+                    </p>
+                    <p>
+                        <label>Why I'm taking it
+                            <input type="text" name="course2Reason" id="course2Reason" class="course-reason" value="Needed for program" required>
+                        </label>
+                    </p>
+                    <button type="button" class="remove-course">Remove Course 2</button>
+                </fieldset>
+
+                <fieldset class="course">
+                    <legend>Course 3</legend>
+                    <p>
+                        <label>Course code and name
+                            <input type="text" name="course3Name" id="course3Name" class="course-name" value="CSC121 - Python Programming" size="45" required>
+                        </label>
+                    </p>
+                    <p>
+                        <label>Course link (optional)
+                            <input type="url" name="course3Link" id="course3Link" class="course-link" size="55">
+                        </label>
+                    </p>
+                    <p>
+                        <label>Why I'm taking it
+                            <input type="text" name="course3Reason" id="course3Reason" class="course-reason" value="Needed for program" required>
+                        </label>
+                    </p>
+                    <button type="button" class="remove-course">Remove Course 3</button>
+                </fieldset>
+            </div>
+
+            <p><button type="button" id="addCourse">Add Course</button></p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Quote</legend>
+
+            <p>
+                <label>Quote
+                    <input type="text" name="quote" id="quote" value="Life is what happens when you're busy making other plans" size="60" required>
+                </label>
+            </p>
+            <p>
+                <label>Quote author
+                    <input type="text" name="quoteAuthor" id="quoteAuthor" value="John Lennon" required>
+                </label>
+            </p>
+        </fieldset>
+
+        <p><button type="submit" id="submitIntro">Submit</button></p>
+
+    </form>
+
+    <section id="output" aria-label="Introduction results" aria-live="polite"></section>
+</main>
+
+<div data-include="components/footer.html"></div>
+
+<!-- HTMLInclude -->
+<script src="scripts/HTMLInclude.min.js"></script>
+
+<!-- Form script -->
+<script src="scripts/introform.js"></script>
+
+<!-- Validation -->
+<script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" data-mode="course" defer></script>
+
+
+</body>
+</html>
