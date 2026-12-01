@@ -1,78 +1,38 @@
-const siteTitle = "Kaleb J. Weaver's Krafty Weasel ✦ WEB115 ✦ ";
-const defaultPage = "home";
+<!DOCTYPE html>
 
-// Every page that has a file in components/ (same names as the old pages)
-const pages = [
-    "home", "about", "introduction", "contract", "brand", "fccfsjs_outline",
-    "fizzbuzz0", "fizzbuzz1", "fizzbuzz2", "fizzbuzz3", "fizzbuzz4", "introform"
-];
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaleb J. Weaver's Krafty Weasel ✦ WEB115 ✦ Home</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="styles/default.css">
 
-// Turn a link's href into a page name, or null if it isn't one of our pages
-function pageFromHref(href) {
-    if (!href || href.includes("/")) {
-        return null;
-    }
-    const file = href.split("#")[0];
-    if (file === "index2.html") {
-        return "home";
-    }
-    const name = file.replace(".html", "");
-    return pages.includes(name) ? name : null;
-}
 
-async function loadPage(name, push) {
-    if (!pages.includes(name)) {
-        name = defaultPage;
-    }
+<!-- Validation -->
+<script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 
-    const response = await fetch("components/" + name + ".html");
-    if (!response.ok) {
-        return;
-    }
 
-    // Pull the main element out of the component and swap it in
-    const doc = new DOMParser().parseFromString(await response.text(), "text/html");
-    const newMain = doc.querySelector("main");
-    document.querySelector("main").replaceWith(newMain);
+</head>
 
-    // Title = h1 + divider + h2
-    document.title = siteTitle + newMain.querySelector("h2").textContent;
+<body>
 
-    // Put the page in the URL (index2.html?page=introduction)
-    if (push) {
-        history.pushState({}, "", "?page=" + name);
-    }
 
-    // Scripts inside a loaded main don't run on their own, so run the one named in data-script
-    const src = newMain.dataset.script;
-    if (src) {
-        const js = await (await fetch(src)).text();
-        new Function(js)();
-    }
-}
+<div data-include="components/header.html"></div>
 
-function requestedPage() {
-    return new URLSearchParams(location.search).get("page") || defaultPage;
-}
+<main></main>
 
-// Menu clicks (works even though the header loads after this script)
-document.addEventListener("click", function (event) {
-    const link = event.target.closest("a");
-    if (!link) {
-        return;
-    }
-    const name = pageFromHref(link.getAttribute("href"));
-    if (!name) {
-        return;
-    }
-    event.preventDefault();
-    loadPage(name, true);
-});
+<div data-include="components/footer.html"></div>
 
-// Back and forward buttons
-window.addEventListener("popstate", function () {
-    loadPage(requestedPage(), false);
-});
+<!-- HTMLInclude -->
+<script src="scripts/HTMLInclude.min.js"></script>
 
-// First load, which also makes bookmarks work
-loadPage(requestedPage(), false);
+<!-- Loads each page's main into index2.html -->
+<script src="scripts/router.js"></script>
+
+<!-- Validation -->
+<script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" data-mode="course" defer></script>
+
+
+</body>
+</html>
