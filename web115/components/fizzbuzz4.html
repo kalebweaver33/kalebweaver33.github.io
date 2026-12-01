@@ -1,1 +1,175 @@
+<main data-script="scripts/fizzbuzz4.js">
+    <h2>FizzBuzz 4</h2>
 
+    <figure>
+        <img
+            src="images/krafty-weasel-mascot.jpg"
+            alt="Krafty Weasel mascot"
+        >
+        <figcaption>Krafty Weasel working on FizzBuzz 4.</figcaption>
+    </figure>
+
+    <p>
+        Enter your name, choose three divisors and a word for each, then press Start FizzBuzz. Numbers that divide by none of them get the no-match word, which is blank by default.
+    </p>
+
+    <!-- form used to collect the name, divisors, words, no-match word, and start and end numbers -->
+    <form id="name-form">
+        <h3>Your Name</h3>
+
+        <p>
+            <label for="first-name">First Name:</label>
+            <input
+                type="text"
+                id="first-name"
+                name="first_name"
+                placeholder="Enter your first name here"
+                required
+            >
+
+            <label for="middle-name">Middle Initial:</label>
+            <input
+                type="text"
+                id="middle-name"
+                name="middle_initial"
+                placeholder="Optional"
+                maxlength="1"
+                pattern="[A-Za-z]"
+            >
+
+            <label for="last-name">Last Name:</label>
+            <input
+                type="text"
+                id="last-name"
+                name="last_name"
+                placeholder="Enter your last name here"
+                required
+            >
+        </p>
+
+        <h3>Divisors and Words</h3>
+        <p>
+            Enter a whole number from 1 up in each number box, and one word (no spaces) for it to print.
+        </p>
+
+        <p>
+            <label for="number-1">Divisor 1:</label>
+            <input
+                type="number"
+                id="number-1"
+                name="number_1"
+                value="3"
+                min="1"
+                step="1"
+                required
+            >
+            <label for="word-1">Word 1:</label>
+            <input
+                type="text"
+                id="word-1"
+                name="word_1"
+                value="Weasel"
+                pattern="\S+"
+                title="One word, no spaces"
+                required
+            >
+        </p>
+
+        <p>
+            <label for="number-2">Divisor 2:</label>
+            <input
+                type="number"
+                id="number-2"
+                name="number_2"
+                value="5"
+                min="1"
+                step="1"
+                required
+            >
+            <label for="word-2">Word 2:</label>
+            <input
+                type="text"
+                id="word-2"
+                name="word_2"
+                value="Krafty"
+                pattern="\S+"
+                title="One word, no spaces"
+                required
+            >
+        </p>
+
+        <p>
+            <label for="number-3">Divisor 3:</label>
+            <input
+                type="number"
+                id="number-3"
+                name="number_3"
+                value="7"
+                min="1"
+                step="1"
+                required
+            >
+            <label for="word-3">Word 3:</label>
+            <input
+                type="text"
+                id="word-3"
+                name="word_3"
+                value="BANG!"
+                pattern="\S+"
+                title="One word, no spaces"
+                required
+            >
+        </p>
+
+        <h3>No Match and Total</h3>
+
+        <p>
+            <label for="word-none">Word for numbers with no match:</label>
+            <input
+                type="text"
+                id="word-none"
+                name="word_none"
+                placeholder="Blank by default"
+                pattern="\S*"
+                title="One word, no spaces, or leave blank"
+            >
+        </p>
+
+        <p>
+            <label for="start">Count from:</label>
+            <input
+                type="number"
+                id="start"
+                name="start"
+                value="1"
+                min="1"
+                step="1"
+                required
+            >
+
+            <label for="total">Count up to:</label>
+            <input
+                type="number"
+                id="total"
+                name="total"
+                value="125"
+                min="1"
+                step="1"
+                required
+            >
+        </p>
+
+        <button type="submit">Start FizzBuzz</button>
+        <button type="reset">Reset</button>
+    </form>
+
+    <section>
+        <h3>Krafty Weasel FizzBuzz</h3>
+
+        <!-- h3 used to display the JavaScript-updated welcome message, placed directly above the numbers -->
+        <h3 id="greeting">Welcome to Krafty Weasel Web Works!</h3>
+
+        <!-- div used as a container for the JavaScript-generated FizzBuzz list -->
+        <div id="loop-output"></div>
+    </section>
+</main>
